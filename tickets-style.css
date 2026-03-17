@@ -1,0 +1,289 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --primary-color: #6C63FF;
+    --text-color: #333;
+    --light-text-color: #666;
+    --border-color: #e0e0e0;
+    --bg-color-light: #f9f9ff;
+    --bg-color-white: #ffffff;
+    --shadow-light: 0 4px 6px rgba(0, 0, 0, 0.05);
+    --hover-color: #f0f0f0;
+    --status-ouvert: #ffe0b2;
+    --status-ouvert-text: #fb8c00;
+    --status-urgent: #ffe0b2;
+    --status-urgent-text: #e65100;
+    --status-en-cours: #bbdefb;
+    --status-en-cours-text: #1976d2;
+    --status-resolu: #c8e6c9;
+    --status-resolu-text: #388e3c;
+    --status-ferme: #fce4ec;
+    --status-ferme-text: #c2185b;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: var(--bg-color-light);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.container {
+    background-color: var(--bg-color-white);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-light);
+    max-width: 1200px;
+    width: 100%;
+}
+
+/* ============================================================= */
+/* MODIFICATION : Réorganisation de l'en-tête pour la recherche  */
+/* ============================================================= */
+header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap; /* Permet de passer à la ligne sur petits écrans */
+    margin-bottom: 30px;
+    gap: 30px; /* Espace entre le titre et la recherche */
+}
+
+.header-title {
+    flex-grow: 1; /* <-- C'EST LA CLÉ : Fait grandir le bloc titre pour pousser la recherche */
+}
+
+header h1 {
+    font-size: 28px;
+    margin: 0;
+}
+
+header p {
+    font-size: 15px;
+    color: var(--light-text-color);
+    margin: 0;
+}
+
+.search-bar {
+    position: relative;
+    width: 320px;
+    flex-shrink: 0; /* Empêche la barre de recherche de rétrécir si l'espace manque */
+    /* La ligne "margin-left: auto;" est supprimée */
+}
+/* FIN DE LA MODIFICATION DE L'EN-TÊTE */
+
+
+.search-bar input {
+    width: 90%;
+    padding: 10px 15px 10px 40px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.search-bar input:focus {
+    border-color: var(--primary-color);
+}
+
+.search-bar i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--light-text-color);
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+    align-items: center;
+}
+
+
+/* ============================================================= */
+/* MODIFICATION : Allongement des barres de filtres              */
+/* ============================================================= */
+.filters select,
+.filters input[type="text"] {
+    padding: 10px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--text-color);
+    background-color: var(--bg-color-white);
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+    flex-grow: 1; /* <-- AJOUT : Fait grandir les filtres pour remplir l'espace */
+    min-width: 150px; /* <-- AJOUT : Assure une largeur minimale correcte */
+}
+
+.filters select {
+    appearance: none; -webkit-appearance: none; -moz-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23666666'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 18px;
+}
+/* FIN DE LA MODIFICATION DES FILTRES */
+
+
+.filters select:hover,
+.filters input[type="text"]:hover {
+    border-color: var(--primary-color);
+}
+
+.filters .reset-button,
+.filters .export-button,
+.filters .apply-filters-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.filters .reset-button {
+    background-color: transparent;
+    border-color: var(--border-color);
+    color: var(--light-text-color);
+}
+
+.filters .reset-button:hover {
+    background-color: var(--hover-color);
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.filters .export-button,
+.filters .apply-filters-button {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.filters .export-button:hover,
+.filters .apply-filters-button:hover {
+    background-color: #5a52d4;
+}
+
+.filters .export-button {
+    margin-left: auto;
+}
+
+.filters .export-button i {
+    color: white;
+}
+
+.table-container {
+    overflow-x: auto;
+    background-color: var(--bg-color-white);
+    border-radius: 12px;
+    box-shadow: var(--shadow-light);
+}
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    min-width: 800px;
+}
+
+thead th {
+    background-color: var(--bg-color-white);
+    font-weight: 600;
+    color: var(--light-text-color);
+    padding: 15px 20px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+tbody td {
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-color);
+    font-size: 14px;
+}
+
+.status { display: inline-block; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 500; text-align: center; }
+.status.ouvert { background-color: var(--status-ouvert); color: var(--status-ouvert-text); }
+.status.en-cours { background-color: var(--status-en-cours); color: var(--status-en-cours-text); }
+.status.resolu { background-color: var(--status-resolu); color: var(--status-resolu-text); }
+
+.priority { display: inline-block; padding: 5px 12px; border-radius: 16px; font-size: 12px; font-weight: 600; text-align: center; }
+.priority.urgente { background-color: #FCE4EC; color: #AD1457; }
+.priority.haute { background-color: #FFF3E0; color: #E65100; }
+.priority.moyenne { background-color: #FFFDE7; color: #FBC02D; }
+.priority.faible { background-color: #E3F2FD; color: #1565C0; }
+
+.actions { display: flex; gap: 10px; align-items: center; }
+
+/* ============================================================= */
+/* MODIFICATION : Correction pour l'icône de suppression         */
+/* ============================================================= */
+.action-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    text-decoration: none;
+    border: none;       /* <-- SUPPRIME LA BORDURE NOIRE */
+    cursor: pointer;    /* <-- AFFICHE UNE MAIN AU SURVOL */
+    padding: 0;
+}
+/* FIN DE LA CORRECTION */
+
+.flash-message {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 500;
+    border: 1px solid transparent;
+}
+.flash-message.success { color: #0f5132; background-color: #d1e7dd; border-color: #badbcc; }
+.flash-message.error { color: #842029; background-color: #f8d7da; border-color: #f5c2c7; }
+
+
+.action-icon i { font-size: 16px; }
+.view-icon { background-color: #e3f2fd; color: #2196f3; }
+.view-icon:hover { background-color: #bbdefb; }
+.delete-icon { background-color: #ffebee; color: #f44336; }
+.delete-icon:hover { background-color: #ffcdd2; }
+
+
+@media (max-width: 900px) {
+    header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .search-bar {
+        width: 100%;
+    }
+    .filters .export-button { margin-left: 0; width: 100%; justify-content: center; }
+    .filters select, .filters input[type="text"], .filters .reset-button { flex-grow: 1; min-width: unset; width: calc(50% - 10px); }
+}
+
+@media (max-width: 600px) {
+    .container { padding: 20px; }
+    header h1 { font-size: 24px; }
+    .filters { flex-direction: column; align-items: stretch; }
+    .filters select, .filters input[type="text"], .filters .reset-button, .filters .export-button { width: 100%; }
+}

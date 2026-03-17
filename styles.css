@@ -1,0 +1,208 @@
+/* General Body Styles */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f0f2f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    color: #333;
+}
+
+
+
+/* Login Container */
+.login-container {
+    background-color: #fff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+}
+
+/* Logo */
+.logo {
+    margin-bottom: 25px;
+}
+.logo img {
+    max-width: 300px;
+    height: auto;
+}
+
+.logo img:nth-child(2) {
+    margin-bottom: 25px;
+    max-width: 100px;
+}
+
+/* Headings and Subtitles */
+h1 {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #222;
+}
+.subtitle {
+    font-size: 15px;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+
+/* ============================================================= */
+/* MODIFICATION : Harmonisation du style des formulaires         */
+/* ============================================================= */
+.form-group {
+    text-align: left;
+    margin-bottom: 20px;
+    position: relative; /* Nécessaire pour le positionnement de l'icône */
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #444;
+}
+
+/* Style unifié pour TOUS les inputs de texte/email/password dans un form-group */
+.form-group input { /* Cibler tous les inputs directement */
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: 'Poppins', sans-serif;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    box-sizing: border-box;
+}
+
+/* Ajoute un padding à droite UNIQUEMENT pour le champ mot de passe */
+/* Ceci s'applique à l'input #password quel que soit son type */
+#password {
+    padding-right: 45px; /* Assure que le padding est toujours là pour l'icône */
+}
+
+/* Style au focus */
+.form-group input:focus { /* Applique le focus à tous les inputs */
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+}
+
+/* Positionnement de l'icône de l'œil */
+.password-toggle {
+    position: absolute;
+    right: 15px;
+    bottom: 13px; /* Positionnement vertical précis */
+    cursor: pointer;
+    color: #999;
+    font-size: 18px;
+    z-index: 10;
+}
+.password-toggle:hover {
+    color: #555;
+}
+/* ============================================================= */
+/* FIN DE LA MODIFICATION                                        */
+/* ============================================================= */
+
+
+/* Remember Me & Forgot Password */
+.remember-forgot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+.remember-me {
+    display: flex;
+    align-items: center;
+}
+.remember-forgot a {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: 500;
+}
+.remember-forgot a:hover {
+    text-decoration: underline;
+}
+
+/* Sign In Button */
+.sign-in-button {
+    width: 100%;
+    padding: 14px;
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-bottom: 25px;
+}
+.sign-in-button:hover {
+    background-color: #0056b3;
+}
+
+/* Sign Up Link */
+.signup-link {
+    font-size: 14px;
+    color: #666;
+}
+.signup-link a {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: 500;
+}
+.signup-link a:hover {
+    text-decoration: underline;
+}
+
+/* Messages de notification */
+.error-message {
+    background-color: #f8d7da;
+    color: #721c24;
+    padding: 12px 15px;
+    border-radius: 5px;
+    border: 1px solid #f5c6cb;
+    margin-bottom: 15px;
+    text-align: center;
+    font-size: 14px;
+}
+.forgot-password-message {
+    background-color: #e2e3e5;
+    color: #383d41;
+    padding: 15px;
+    border-radius: 5px;
+    margin-top: -10px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
+    border: 1px solid #d6d8db;
+}
+.forgot-password-message a {
+    color: #0056b3;
+    font-weight: 500;
+    text-decoration: none;
+}
+.forgot-password-message a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .login-container {
+        padding: 30px 20px;
+        margin: 20px;
+    }
+    h1 {
+        font-size: 24px;
+    }
+}

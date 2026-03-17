@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket #<?= htmlspecialchars($ticket['id']) ?></title>
+    <link rel="stylesheet" href="vt-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<?php
+// Démarrer la session au tout début du fichier
+session_start();
+
+require 'connect.php'; 
+$bdd = connect();
+
+// Bloc de traitement du formulaire (inchangé, il était déjà correct)
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_status'])) {
+    $ticket_id  = isset($_POST['ticket_id']) ? (int)$_POST['ticket_id'] : 0;
+    $new_status = isset($_POST['new_status']) ? $_POST['new_status'] : '';
+    $allowed_statuses = ['Ouvert', 'En cours', 'Résolu'];
+
+    if ($ticket_id > 0 && in_array($new_status, $allowed_statuses)) {
+        try {
+            $sql = "UPDATE tickets SET status = ? WHERE id = ?";
+            $stmt = $bdd->prepare($sql);
+            $stmt->execute([$new_status, $ticket_id]);
+            $_SESSION['flash_message'] = ['type' => 'success', 'message' => 'Le statut a été mis à jour avec succès !'];
+        } catch (PDOException $e) {
+            $_SESSION['flash_message'] = ['type' => 'error', 'message' => 'Erreur lors de la mise à jour.'];
+        }
+    } else {
+        $_SESSION['flash_message'] = ['type' => 'error', 'message' => 'Données invalides.'];
+    }
+    header('Location: ' . $_SERVER['PHP_SELF'] . '?id=' . $ticket_id);
+    exit();
+}
+
+// Récupération des informations du ticket (inchangé)
+$ticket_id = isset($_GET['id']) ? (int)$_GET['id'] : 0;
+if ($ticket_id <= 0) { die("ID de ticket invalide."); }
+$sql = "SELECT t.*, u.first_name AS creator_first, u.last_name AS creator_last, u.mail AS creator_email, a.first_name AS assigned_first, a.last_name AS assigned_last FROM tickets t JOIN users u ON t.user_id = u.id LEFT JOIN users a ON t.assigned_id = a.id WHERE t.id = ?";
+$stmt = $bdd->prepare($sql);
+$stmt->execute([$ticket_id]);
+$ticket = $stmt->fetch(PDO::FETCH_ASSOC);
+if (!$ticket) { die("Ticket non trouvé."); }
+
+// Fonctions utiles
+function formatDate($date) { return (new DateTime($date))->format('d F Y'); }
+function getInitials($f, $l) { return (!empty($f) ? strtoupper(substr($f, 0, 1)) : '') . (!empty($l) ? strtoupper(substr($l, 0, 1)) : ''); }
+
+// CORRECTION : On remet la fonction slugify pour que les couleurs fonctionnent
+function slugify($text) {
+    $text = preg_replace('~[^\pL\d]+~u', '-', $text);
+    $text = iconv('utf-8', 'us-ascii//TRANSLIT', $text);
+    $text = preg_replace('~[^-\w]+~', '', $text);
+    $text = trim($text, '-');
+    $text = preg_replace('~-+~', '-', $text);
+    $text = strtolower($text);
+    return empty($text) ? 'n-a' : $text;
+}
+?>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket #<?= htmlspecialchars($ticket['id']) ?></title>
+    <link rel="stylesheet" href="vt-style.css">
+</head>
+<body>
+    <div class="container">
+
+        <?php
+        // CORRECTION : On ajoute le code pour afficher les messages
+        if (isset($_SESSION['flash_message'])) {
+            $flash = $_SESSION['flash_message'];
+            // Le style (classes 'flash-message', 'success', 'error') doit être dans votre CSS
+            echo '<div class="flash-message ' . htmlspecialchars($flash['type']) . '">' . htmlspecialchars($flash['message']) . '</div>';
+            unset($_SESSION['flash_message']);
+        }
+        ?>
+
+        <div class="header">
+            <h1><?= htmlspecialchars($ticket['title']) ?></h1>
+            <p>Ticket #<?= htmlspecialchars($ticket['id']) ?> • Créé le <?= formatDate($ticket['creation_date']) ?></p>
+        </div>
+
+        <div class="content-wrapper">
+            <div class="main-content">
+                <div class="section">
+                    <h2>Description</h2>
+                    <p><?= nl2br(htmlspecialchars($ticket['description'])) ?></p>
+                </div>
+            </div>
+
+            <div class="sidebar">
+                <div class="card ticket-info">
+                    <h2>Informations sur le Ticket</h2>
+                    <p><strong>Catégorie:</strong> <span><?= htmlspecialchars($ticket['categorie']) ?></span></p>
+                    
+                    <!-- CORRECTION : On utilise slugify pour la classe CSS -->
+                    <p><strong>Statut Actuel:</strong>
+    <span class="status-badge <?= slugify($ticket['status']) ?>">
+        <?= htmlspecialchars($ticket['status']) ?>
+    </span>
+</p>
+                    
+                    <p><strong>Créé Par:</strong></p>
+                    <div class="user-detail">
+                        <div class="avatar bg-blue"><?= getInitials($ticket['creator_first'], $ticket['creator_last']) ?></div>
+                        <div>
+                            <p><strong><?= htmlspecialchars($ticket['creator_first'] . ' ' . $ticket['creator_last']) ?></strong></p>
+                            <p><?= htmlspecialchars($ticket['creator_email']) ?></p>
+                        </div>
+                    </div>
+
+                    <!-- CORRECTION : On utilise slugify pour la classe CSS -->
+                    <p><strong>Priorité:</strong>
+                        <span class="priority <?= slugify($ticket['priority']) ?>">
+                            <?= htmlspecialchars($ticket['priority']) ?>
+                        </span>
+                    </p>
+                    
+                    <p><strong>Assigné À:</strong></p>
+                    <?php if ($ticket['assigned_first']): ?>
+                        <div class="user-detail">
+                             <div class="avatar bg-purple"><?= getInitials($ticket['assigned_first'], $ticket['assigned_last']) ?></div>
+                            <div>
+                                <p><strong><?= htmlspecialchars($ticket['assigned_first'] . ' ' . $ticket['assigned_last']) ?></strong></p>
+                                <p>Support Technique</p>
+                            </div>
+                        </div>
+                    <?php else: ?>
+                        <span>Non assigné</span>
+                    <?php endif; ?>
+                </div>
+
+                <!-- ############################################################# -->
+                <!-- ## CORRECTION PRINCIPALE : La section devient un formulaire ## -->
+                <!-- ############################################################# -->
+                <div class="card actions">
+                    <form method="POST" action="">
+                        <h2>Actions</h2>
+                        <p>Modifier le statut</p>
+
+                        <select class="status-select" name="new_status">
+                            <option value="Ouvert" <?= ($ticket['status'] == 'Ouvert') ? 'selected' : '' ?>>Ouvert</option>
+                            <option value="En cours" <?= ($ticket['status'] == 'En cours') ? 'selected' : '' ?>>En cours</option>
+                            <option value="Résolu" <?= ($ticket['status'] == 'Résolu') ? 'selected' : '' ?>>Résolu</option>
+                        </select>
+                        
+                        <!-- Champ caché pour envoyer l'ID du ticket -->
+                        <input type="hidden" name="ticket_id" value="<?= htmlspecialchars($ticket['id']) ?>">
+
+                        <!-- Le bouton pour soumettre le formulaire -->
+                        <button type="submit" name="update_status" class="btn btn-primary">Update Status</button>
+                        
+                        <!-- Autres boutons (restent des boutons simples) -->
+                        <button type="button" class="btn btn-secondary" onclick="alert('Fonctionnalité à implémenter');">Assign to Me</button>
+                        <button type="button" class="btn btn-primary" onclick="window.location.href='dashboard.php'">Return to Dashboard</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

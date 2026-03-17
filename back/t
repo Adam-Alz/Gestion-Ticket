@@ -1,0 +1,199 @@
+Je voudrais afficher les 6 tickets les plus récents mais j'ai un problème regarde mon programme dis moi comment je peux faire je suis perdu un peu, je voudrais garder la structure de l'exemple
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Management Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style-dashboard.css"> <!-- Lien vers votre fichier CSS externe -->
+</head>
+<body>
+    <?php
+        require 'connect.php';
+
+        $bdd = connect();
+
+        $sql = "SELECT count(id) FROM tickets";
+        $smt = $bdd->query($sql);
+        $tickets_count = $smt->fetchColumn();
+
+
+        $sql2 = "SELECT count(id) FROM tickets where status = 'Ouvert'";
+        $smt2 = $bdd->query($sql2);
+        $ticket_open_count = $smt2->fetchColumn();
+
+        $sql3 = "SELECT count(id) FROM tickets where status = 'En cours'";
+        $smt3 = $bdd->query($sql3);
+        $ticket_InProgress_count = $smt3->fetchColumn();
+
+        $sql4 = "SELECT count(id) FROM tickets where status = 'Résolu'";
+        $smt4 = $bdd->query($sql4);
+        $ticket_Resolved_count = $smt4->fetchColumn();
+
+
+        $sql5 = "SELECT * FROM tickets LIMIT 6";
+        $resultat = $bdd->query($sql5);
+        while ($tickets = $resultat->fetch(PDO::FETCH_OBJ))
+        {
+           ?> 
+        
+
+
+
+    <div class="main-content">
+        <header class="header">
+            <!-- Les éléments user-profile (sonnette, engrenage, photo de profil) sont supprimés -->
+        </header>
+
+        <main class="page-content">
+            <div class="breadcrumb">
+            </div>
+
+            <div class="dashboard-header">
+                <h1>Dashboard</h1>
+                <p>Overview of your ticket management system</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card total">
+                    <div class="top-row">
+                        <span class="title">Total Tickets</span>
+                        <div class="icon-wrapper"><i class="fas fa-ticket-alt"></i></div>
+                    </div>
+                    <div class="bottom-row">
+                        <div class="value"><?php echo $tickets_count; ?></div>
+                        <div class="change positive">+12% from last month</div>
+                    </div>
+                </div>
+                <div class="stat-card open">
+                    <div class="top-row">
+                        <span class="title">Tickets ouvert</span>
+                        <div class="icon-wrapper"><i class="fas fa-exclamation-triangle"></i></div>
+                    </div>
+                    <div class="bottom-row">
+                        <div class="value"><?php echo $ticket_open_count; ?></div>
+                        <div class="change positive">+5 new today</div>
+                    </div>
+                </div>
+                <div class="stat-card progress">
+                    <div class="top-row">
+                        <span class="title">En cours</span>
+                        <div class="icon-wrapper"><i class="fas fa-hourglass-half"></i></div>
+                    </div>
+                    <div class="bottom-row">
+                        <div class="value"><?php echo $ticket_InProgress_count; ?></div>
+                        <div class="change negative">-8 from yesterday</div>
+                    </div>
+                </div>
+                <div class="stat-card resolved">
+                    <div class="top-row">
+                        <span class="title">Résolu</span>
+                        <div class="icon-wrapper"><i class="fas fa-check-circle"></i></div>
+                    </div>
+                    <div class="bottom-row">
+                        <div class="value"><?php echo $ticket_Resolved_count; ?></div>
+                        <div class="change positive">+23 resolved today</div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="create-ticket-button" onclick="window.location.href='create_ticket.php'">
+                <i class="fas fa-plus"></i> Create New Ticket
+            </button>
+
+            <div class="recent-tickets-section">
+                <div class="section-header">
+                    <h2>Recent Tickets</h2>
+                    <a href="tickets.php">View All Tickets <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <table class="tickets-table">
+                    <thead>
+                        <tr>
+                            <th>Ticket ID</th>
+                            <th>Subject</th>
+                            <th>Status</th>
+                            <th>Priority</th>
+                            <th>Created Date</th>
+                            <th>Assignee</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+            <?php } ?>
+
+                        <?php
+                        // Exemple de données pour les tickets (vous pourriez les récupérer depuis une base de données)
+                        $tickets = [
+                            [
+                                'id' => '#TK-2024-001',
+                                'subject' => 'Login authentication issues with mobile app',
+                                'status' => 'open',
+                                'priority' => 'high',
+                                'created_date' => 'Jan 15, 2024',
+                                'assignee' => 'Sarah Johnson'
+                            ],
+                            [
+                                'id' => '#TK-2024-002',
+                                'subject' => 'Payment gateway timeout errors',
+                                'status' => 'in-progress',
+                                'priority' => 'high',
+                                'created_date' => 'Jan 14, 2024',
+                                'assignee' => 'Michael Chen'
+                            ],
+                            [
+                                'id' => '#TK-2024-003',
+                                'subject' => 'Dashboard loading performance optimization',
+                                'status' => 'resolved',
+                                'priority' => 'medium',
+                                'created_date' => 'Jan 13, 2024',
+                                'assignee' => 'Emily Rodriguez'
+                            ],
+                            [
+                                'id' => '#TK-2024-004',
+                                'subject' => 'Email notification system not working',
+                                'status' => 'in-progress',
+                                'priority' => 'medium',
+                                'created_date' => 'Jan 12, 2024',
+                                'assignee' => 'David Kim'
+                            ],
+                            [
+                                'id' => '#TK-2024-005',
+                                'subject' => 'User profile update feature request',
+                                'status' => 'open',
+                                'priority' => 'low',
+                                'created_date' => 'Jan 11, 2024',
+                                'assignee' => 'Lisa Thompson'
+                            ],
+                            [
+                                'id' => '#TK-2024-006',
+                                'subject' => 'API documentation update needed',
+                                'status' => 'resolved',
+                                'priority' => 'low',
+                                'created_date' => 'Jan 10, 2024',
+                                'assignee' => 'James Wilson'
+                            ],
+                        ];
+                            
+                        foreach ($tickets as $ticket) {
+                            echo "<tr>";
+                            echo "<td>" . htmlspecialchars($ticket['id']) . "</td>";
+                            echo "<td>" . htmlspecialchars($ticket['subject']) . "</td>";
+                            echo "<td><span class=\"status-badge " . htmlspecialchars($ticket['status']) . "\">" . htmlspecialchars(ucfirst(str_replace('-', ' ', $ticket['status']))) . "</span></td>";
+                            echo "<td><span class=\"priority-badge " . htmlspecialchars($ticket['priority']) . "\">" . htmlspecialchars(ucfirst($ticket['priority'])) . "</span></td>";
+                            echo "<td>" . htmlspecialchars($ticket['created_date']) . "</td>";
+                            echo "<td>" . htmlspecialchars($ticket['assignee']) . "</td>";
+                            echo "</tr>";
+                        }
+                        ?>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+                    
+</body>
+</html>
